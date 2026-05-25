@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name={{ job_name }}
+#SBATCH --nodes=1
+#SBATCH --ntasks={{ nproc }}
+#SBATCH --mem={{ mem }}
+#SBATCH --time={{ time }}
+#SBATCH --output={{ job_name }}_%j.out
+#SBATCH --error={{ job_name }}_%j.err
+
+module load {{ module_name | default("lammps") }}
+
+cd $SLURM_SUBMIT_DIR
+
+mpirun -np {{ nproc }} lmp_mpi -in {{ input_file }}

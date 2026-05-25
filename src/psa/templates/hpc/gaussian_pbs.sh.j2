@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N {{ job_name }}
+#PBS -l nodes=1:ppn={{ nproc }}
+#PBS -l mem={{ mem }}
+#PBS -l walltime={{ time }}
+#PBS -o {{ job_name }}_stdout.log
+#PBS -e {{ job_name }}_stderr.log
+
+module load {{ module_name | default("gaussian") }}
+export GAUSS_SCRDIR={{ scratch_path | default("/scratch/$USER/$PBS_JOBID") }}
+
+mkdir -p $GAUSS_SCRDIR
+cd $PBS_O_WORKDIR
+
+g16 < {{ input_file }} > {{ input_file }}.log

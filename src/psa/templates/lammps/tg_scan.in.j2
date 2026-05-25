@@ -1,0 +1,57 @@
+# LAMMPS input: Glass Transition Temperature (Tg) Scan
+# Cooling/heating protocol: 600K -> 200K
+units           real
+atom_style      full
+dimension       3
+boundary        p p p
+
+read_data       data.polymer
+
+pair_style      lj/cut/coul/long 12.0
+pair_modify     mix arithmetic
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  opls
+kspace_style    pppm 1e-4
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+timestep        1.0
+
+# Temperature range for Tg scan
+variable        T_start equal 600.0
+variable        T_end equal 200.0
+variable        T_step equal -10.0
+
+# Output file for density vs temperature
+variable        rho_file file density_vs_T.dat
+
+# Cooling loop
+label           temp_loop
+variable        T equal v_T_start
+
+fix             1 all npt temp $T $T 100.0 iso 1.0 1.0 1000.0
+
+thermo          1000
+thermo_style    custom step temp press pe ke etotal density vol
+
+dump            1 all custom 10000 dump_T${T}.lammpstrj id type x y z
+
+run             500000
+
+# Average density over last 1000 steps
+variable        rho equal density
+fix             avg all ave/time 1 1 1000 v_rho file rho_avg.dat
+
+write_restart   restart_T${T}
+
+unfix           1
+undump          1
+
+# Next temperature
+variable        T_start equal ${T}+${T_step}
+if "${T_start} > ${T_end}" then "jump SELF temp_loop"
+
+print "=== Tg scan complete ==="
+print "Plot density vs temperature to determine Tg"

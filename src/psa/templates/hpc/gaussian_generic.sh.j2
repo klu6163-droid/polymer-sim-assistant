@@ -1,0 +1,26 @@
+#!/bin/bash
+# Generic Gaussian submission script
+# Usage: bash {{ job_name }}.sh
+
+set -e
+
+INPUT={{ input_file }}
+NPROC={{ nproc }}
+MEM={{ mem }}
+
+echo "=== Gaussian Job: {{ job_name }} ==="
+echo "Input: $INPUT"
+echo "Cores: $NPROC"
+echo "Memory: $MEM"
+
+# Try g16, fall back to g09
+if command -v g16 &> /dev/null; then
+    g16 < $INPUT > $INPUT.log
+elif command -v g09 &> /dev/null; then
+    g09 < $INPUT > $INPUT.log
+else
+    echo "Error: Gaussian (g16/g09) not found in PATH"
+    exit 1
+fi
+
+echo "=== Job completed ==="

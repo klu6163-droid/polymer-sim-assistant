@@ -1,0 +1,44 @@
+; GROMACS .mdp file: NVT Equilibration
+integrator      = md
+nsteps          = 500000       ; 1 ns (2 fs timestep)
+dt              = 0.002
+
+; Neighbor searching
+cutoff-scheme   = Verlet
+nstlist         = 10
+rcoulomb        = 1.2
+rvdw            = 1.2
+pbc             = xyz
+
+; Electrostatics
+coulombtype     = PME
+pme_order       = 4
+fourierspacing  = 0.16
+
+; Van der Waals
+vdwtype         = Cut-off
+
+; Temperature coupling
+tcoupl          = V-rescale
+tc-grps         = System
+tau-t           = 1.0
+ref-t           = 300
+
+; Pressure coupling off (NVT)
+pcoupl          = no
+
+; Bonds
+constraints     = h-bonds
+constraint_algorithm = lincs
+continuation    = no
+
+; Velocity generation
+gen_vel         = yes
+gen_temp        = 300
+gen_seed        = -1
+
+; Output
+nstxout-compressed = 5000
+nstenergy       = 1000
+nstlog          = 1000
+compressibility = 4.5e-5

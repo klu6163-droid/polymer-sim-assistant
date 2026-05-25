@@ -1,0 +1,37 @@
+; GROMACS .mdp file: Energy Minimization
+integrator      = steep
+emtol           = 1000.0
+emstep          = 0.01
+nsteps          = 50000
+
+; Neighbor searching
+nstlist         = 10
+cutoff-scheme   = Verlet
+ns_type         = grid
+nstlist         = 10
+rcoulomb        = 1.2
+rvdw            = 1.2
+pbc             = xyz
+
+; Electrostatics
+coulombtype     = PME
+pme_order       = 4
+fourierspacing  = 0.16
+
+; Van der Waals
+vdwtype         = Cut-off
+
+; Constraints
+constraints     = h-bonds
+constraint_algorithm = lincs
+
+; Output
+nstenergy       = 500
+nstlog          = 500
+nstxout-compressed = 500
+
+; Temperature coupling is off during minimization
+tcoupl          = no
+
+; Pressure coupling is off during minimization
+pcoupl          = no

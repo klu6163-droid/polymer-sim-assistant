@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name={{ job_name }}
+#SBATCH --nodes=1
+#SBATCH --ntasks={{ nproc }}
+#SBATCH --mem={{ mem }}
+#SBATCH --time={{ time }}
+#SBATCH --output={{ job_name }}_%j.out
+#SBATCH --error={{ job_name }}_%j.err
+
+module load {{ module_name | default("gaussian") }}
+export GAUSS_SCRDIR={{ scratch_path | default("/scratch/$USER/$SLURM_JOB_ID") }}
+
+mkdir -p "$GAUSS_SCRDIR"
+cd $SLURM_SUBMIT_DIR
+
+g16 < {{ input_file }} > {{ input_file }}.log

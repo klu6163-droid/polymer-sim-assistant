@@ -1,0 +1,26 @@
+# LAMMPS input: Energy Minimization
+units           real
+atom_style      full
+dimension       3
+boundary        p p p
+
+read_data       data.polymer
+
+pair_style      lj/cut/coul/long 12.0
+pair_modify     mix arithmetic
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  opls
+kspace_style    pppm 1e-4
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+thermo          100
+thermo_style    custom step temp press pe ke etotal density
+
+# Minimization
+minimize        1.0e-6 1.0e-8 10000 100000
+
+write_data      data.minimized
+write_restart   restart.minimized

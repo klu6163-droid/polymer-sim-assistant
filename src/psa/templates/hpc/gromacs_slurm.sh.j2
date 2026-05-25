@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name={{ job_name }}
+#SBATCH --nodes=1
+#SBATCH --ntasks={{ nproc }}
+#SBATCH --mem={{ mem }}
+#SBATCH --time={{ time }}
+#SBATCH --output={{ job_name }}_%j.out
+#SBATCH --error={{ job_name }}_%j.err
+
+module load {{ module_name | default("gromacs") }}
+
+cd $SLURM_SUBMIT_DIR
+
+gmx mdrun -v -deffnm {{ job_name }} -ntomp {{ nproc }}
